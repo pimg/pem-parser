@@ -101,7 +101,7 @@ func (h *PEMHandler) parsePEMBlock(block *pem.Block) (*PEMResponse, error) {
 		pemResponse.Fingerprint = fingerprint(cert.Raw)
 		pemResponse.PublicKey = &PublicKey{
 			Fingerprint: fingerprint(cert.RawSubjectPublicKeyInfo),
-			Type:        cert.PublicKeyAlgorithm.String(),
+			Type:        publicKeyAlgorithmName(cert.RawSubjectPublicKeyInfo, cert.PublicKeyAlgorithm),
 		}
 	case "CERTIFICATE REQUEST":
 		csr, err := x509.ParseCertificateRequest(block.Bytes)
@@ -121,7 +121,7 @@ func (h *PEMHandler) parsePEMBlock(block *pem.Block) (*PEMResponse, error) {
 		pemResponse.Fingerprint = fingerprint(csr.RawTBSCertificateRequest)
 		pemResponse.PublicKey = &PublicKey{
 			Fingerprint: fingerprint(csr.RawSubjectPublicKeyInfo),
-			Type:        csr.PublicKeyAlgorithm.String(),
+			Type:        publicKeyAlgorithmName(csr.RawSubjectPublicKeyInfo, csr.PublicKeyAlgorithm),
 		}
 	default:
 		slog.Info("unknown certificate type", "type", block.Type)

@@ -1,6 +1,6 @@
 module pem-parser
 
-go 1.24.0
+go 1.27.0
 
 require github.com/smallstep/certinfo v1.18.0
 
